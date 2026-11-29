@@ -536,8 +536,7 @@ footer {
 </footer>
 
 <script>
-const SUPABASE_URL = 'https://uuovjakxksylzvtkdbnm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_6ouKvzAUmJtEuMvfXbnfyA_QM4emI11';
+const API = '/.netlify/functions/guestbook';
 
 // 날짜 포맷
 function formatDate(iso) {
@@ -549,9 +548,7 @@ function formatDate(iso) {
 async function loadMessages() {
   const list = document.getElementById('gb-list');
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/guestbook?order=created_at.desc&limit=50`, {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
-    });
+    const res = await fetch(API);
     const data = await res.json();
     if (!data.length) {
       list.innerHTML = '<div class="gb-empty">아직 방명록이 없어요. 첫 번째로 남겨주세요! 🙌</div>';
@@ -582,14 +579,9 @@ async function postMessage() {
 
   btn.disabled = true; btn.textContent = '저장 중...';
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/guestbook`, {
+    const res = await fetch(API, {
       method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, message })
     });
     if (res.ok) {
@@ -627,3 +619,4 @@ loadMessages();
 </script>
 </body>
 </html>
+
