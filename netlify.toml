@@ -2,8 +2,11 @@
   functions = "netlify/functions"
   publish = "."
 
+[build.environment]
+  SUPABASE_URL = "https://uuovjakxksylzvtkdbnm.supabase.co"
+  SUPABASE_KEY = "sb_publishable_6ouKvzAUmJtEuMvfXbnfyA_QM4emI11"
+
 [[headers]]
-  for = "/*"
+  for = "/*.html"
   [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
+    Content-Type = "text/html; charset=utf-8"
