@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 :root {
   --bg: #07070f;
   --bg2: #0d0d1a;
@@ -19,24 +18,37 @@
   --muted: #9090bb;
   --accent: #6c63ff;
   --accent2: #ff4da6;
-  --accent3: #00ffc8;
   --grad: linear-gradient(135deg, #6c63ff, #ff4da6);
 }
-
 html { scroll-behavior: smooth; }
-body {
+body { background: var(--bg); color: var(--text); font-family: "Noto Sans KR", sans-serif; overflow-x: hidden; }
+
+/* 인트로 */
+#intro {
+  position: fixed; inset: 0; z-index: 9999;
   background: var(--bg);
-  color: var(--text);
-  font-family: "Noto Sans KR", sans-serif;
-  overflow-x: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.intro-text {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 800; letter-spacing: .2em;
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: introIn .8s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes introIn {
+  from { opacity: 0; letter-spacing: .8em; filter: blur(12px); }
+  to   { opacity: 1; letter-spacing: .2em; filter: blur(0); }
 }
 
-/* ── 네비 ── */
+/* 네비 */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 40px; height: 60px;
-  background: rgba(10,10,15,.85);
+  background: rgba(7,7,15,.88);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
@@ -49,14 +61,11 @@ nav {
 .nav-links a {
   padding: 6px 14px; border-radius: 999px;
   font-size: .85rem; font-weight: 600; color: var(--muted);
-  text-decoration: none;
-  transition: all .2s;
+  text-decoration: none; transition: all .2s;
 }
-.nav-links a:hover, .nav-links a.active {
-  color: var(--text); background: var(--surface2);
-}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface2); }
 
-/* ── 섹션 공통 ── */
+/* 섹션 공통 */
 section {
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center;
@@ -66,94 +75,58 @@ section {
 .sec-label {
   font-family: "Space Grotesk", sans-serif;
   font-size: .75rem; font-weight: 700; letter-spacing: .15em;
-  color: var(--accent); text-transform: uppercase;
-  margin-bottom: 8px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 8px;
 }
 .sec-title {
   font-size: clamp(2.5rem, 7vw, 5rem);
-  font-weight: 900; line-height: 1.1; letter-spacing: -.03em;
-  margin-bottom: 40px;
+  font-weight: 900; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 40px;
 }
-.sec-title .grad {
-  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
+.sec-title .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-/* ── 01 About ── */
-#about { position: relative; }
-.about-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-}
-.about-text p {
-  color: var(--muted); font-size: 1.05rem; line-height: 1.9;
-  margin-bottom: 16px;
-}
+/* 오브 */
+.orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: -1; opacity: .1; }
+.orb1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -200px; animation: orbFloat 10s ease-in-out infinite; }
+.orb2 { width: 500px; height: 500px; background: var(--accent2); bottom: 0; left: -150px; animation: orbFloat 12s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px,40px); } }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-text p { color: var(--muted); font-size: 1.05rem; line-height: 1.9; margin-bottom: 16px; }
 .about-text p strong { color: var(--text); }
-.about-text p:last-child { margin-bottom: 0; }
 .about-visual { display: flex; flex-direction: column; gap: 16px; }
 .about-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface); border: 1px solid var(--border);
   border-radius: 20px; padding: 24px 28px;
-  position: relative; overflow: hidden;
-  transition: transform .2s, border-color .2s;
+  position: relative; overflow: hidden; transition: transform .2s, border-color .2s;
 }
 .about-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.about-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  background: var(--grad);
-}
+.about-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad); }
 .about-card-label { font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
 .about-card-value { font-size: 1.1rem; font-weight: 700; }
 
-/* 배경 오브 */
-.orb {
-  position: fixed; border-radius: 50%; filter: blur(100px);
-  pointer-events: none; z-index: -1; opacity: .12;
-}
-.orb1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -200px; animation: orbFloat 10s ease-in-out infinite; }
-.orb2 { width: 500px; height: 500px; background: var(--accent2); bottom: 0; left: -150px; animation: orbFloat 12s ease-in-out infinite reverse; }
-@keyframes orbFloat {
-  0%,100% { transform: translate(0,0); }
-  50% { transform: translate(30px,40px); }
-}
-
-/* ── 02 Profile ── */
-.profile-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-}
+/* Profile */
+.profile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .profile-item {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 16px; padding: 20px 24px;
-  display: flex; justify-content: space-between; align-items: center;
-  transition: border-color .2s;
+  display: flex; justify-content: space-between; align-items: center; transition: border-color .2s;
 }
 .profile-item:hover { border-color: var(--accent); }
 .profile-key { font-size: .82rem; color: var(--muted); font-weight: 600; }
 .profile-val { font-size: .95rem; font-weight: 700; text-align: right; }
 
-/* ── 03 Personality ── */
+/* Personality */
 .personality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .pers-card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 20px; padding: 32px;
-  position: relative; overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
+  border-radius: 20px; padding: 32px; transition: transform .2s, box-shadow .2s;
 }
-.pers-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(124,111,255,.15);
-}
-.pers-num {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 3rem; font-weight: 800;
-  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  margin-bottom: 12px; line-height: 1;
-}
+.pers-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(108,99,255,.15); }
+.pers-num { font-family: "Space Grotesk", sans-serif; font-size: 3rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; line-height: 1; }
 .pers-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
 .pers-card p { color: var(--muted); font-size: .92rem; line-height: 1.75; }
 
-/* ── 04 Learning ── */
+/* Learning */
 .learning-list { display: flex; flex-direction: column; gap: 16px; }
 .learn-item {
   background: var(--surface); border: 1px solid var(--border);
@@ -162,193 +135,86 @@ section {
   transition: border-color .2s, transform .2s;
 }
 .learn-item:hover { border-color: var(--accent); transform: translateX(6px); }
-.learn-num {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.5rem; font-weight: 800;
-  background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  min-width: 36px;
-}
+.learn-num { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; min-width: 36px; }
 .learn-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
 .learn-item p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
 
-/* ── 05 Timeline ── */
+/* Timeline */
 .timeline { position: relative; padding-left: 32px; }
-.timeline::before {
-  content: '';
-  position: absolute; left: 10px; top: 0; bottom: 0;
-  width: 2px; background: var(--border);
-}
+.timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
 .tl-item { position: relative; margin-bottom: 40px; }
-.tl-item::before {
-  content: '';
-  position: absolute; left: -26px; top: 6px;
-  width: 12px; height: 12px; border-radius: 50%;
-  background: var(--grad);
-  box-shadow: 0 0 12px rgba(124,111,255,.5);
-}
-.tl-year {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: .8rem; font-weight: 700; letter-spacing: .1em;
-  color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
-}
+.tl-item::before { content: ''; position: absolute; left: -26px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 12px rgba(108,99,255,.5); }
+.tl-year { font-family: "Space Grotesk", sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
 .tl-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
 .tl-item p { color: var(--muted); font-size: .92rem; line-height: 1.7; }
 
-/* ── 06 Interests ── */
+/* Interests */
 .interests-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
 .interest-tag {
-  padding: 10px 22px; border-radius: 999px;
-  font-size: .95rem; font-weight: 700;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  cursor: default;
-  transition: all .2s;
+  padding: 10px 22px; border-radius: 999px; font-size: .95rem; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface); cursor: default; transition: all .2s;
 }
-.interest-tag:hover {
-  background: var(--accent); border-color: var(--accent);
-  color: #fff; transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(124,111,255,.3);
-}
+.interest-tag:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 
-/* ── 07 Mini Game ── */
-.game-wrap {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 24px; overflow: hidden;
-}
-.game-header {
-  padding: 20px 28px;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-}
+/* Game */
+.game-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+.game-header { padding: 20px 28px; border-bottom: 1px solid var(--border); }
 .game-header h3 { font-size: 1rem; font-weight: 700; }
 .game-desc { color: var(--muted); font-size: .88rem; }
 .game-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.ctrl-badge {
-  background: var(--surface2); border: 1px solid var(--border);
-  border-radius: 8px; padding: 4px 12px;
-  font-size: .78rem; font-weight: 600; color: var(--muted);
-}
-.game-frame { width: 100%; height: 480px; border: none; display: block; }
-.game-play-btn {
-  display: block; width: 100%;
-  padding: 18px;
-  background: var(--grad);
-  color: #fff; font-size: 1rem; font-weight: 700;
-  text-align: center; text-decoration: none;
-  transition: opacity .2s;
-}
+.ctrl-badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 12px; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.game-play-btn { display: block; width: 100%; padding: 18px; background: var(--grad); color: #fff; font-size: 1rem; font-weight: 700; text-align: center; text-decoration: none; transition: opacity .2s; }
 .game-play-btn:hover { opacity: .85; }
 
-/* ── 08 Guestbook ── */
-.gb-form {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 20px; padding: 32px;
-  margin-bottom: 32px;
-}
+/* Guestbook */
+.gb-form { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 32px; }
 .gb-form h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; }
 .gb-inputs { display: grid; grid-template-columns: 1fr 3fr; gap: 12px; margin-bottom: 12px; }
-.gb-inputs input, .gb-form textarea {
+.gb-inputs input {
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: 12px; padding: 12px 16px;
-  color: var(--text); font-family: inherit; font-size: .93rem;
-  outline: none; transition: border-color .2s;
-  resize: none;
+  color: var(--text); font-family: inherit; font-size: .93rem; outline: none; transition: border-color .2s;
 }
-.gb-inputs input:focus, .gb-form textarea:focus { border-color: var(--accent); }
-.gb-form textarea { width: 100%; height: 80px; margin-bottom: 12px; }
+.gb-inputs input:focus { border-color: var(--accent); }
 .gb-submit {
-  background: var(--grad); color: #fff;
-  border: none; border-radius: 12px;
-  padding: 12px 28px; font-size: .95rem; font-weight: 700;
-  cursor: pointer; transition: opacity .2s, transform .2s;
+  background: var(--grad); color: #fff; border: none; border-radius: 12px;
+  padding: 12px 28px; font-size: .95rem; font-weight: 700; cursor: pointer; transition: opacity .2s, transform .2s;
 }
 .gb-submit:hover { opacity: .85; transform: translateY(-1px); }
 .gb-submit:disabled { opacity: .5; cursor: not-allowed; }
-
 .gb-list { display: flex; flex-direction: column; gap: 12px; }
-.gb-item {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 20px 24px;
-  transition: border-color .2s;
-  animation: fadeIn .4s ease;
-}
+.gb-item { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; transition: border-color .2s; animation: fadeIn .4s ease; }
 .gb-item:hover { border-color: var(--accent); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.gb-item-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 8px;
-}
+.gb-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .gb-name { font-weight: 700; font-size: .95rem; }
 .gb-date { font-size: .78rem; color: var(--muted); }
 .gb-msg { color: var(--muted); font-size: .92rem; line-height: 1.7; }
 .gb-empty { text-align: center; color: var(--muted); padding: 40px; font-size: .95rem; }
 .gb-loading { text-align: center; color: var(--muted); padding: 20px; }
 
-/* ── 인트로 애니메이션 ── */
-#intro {
-  position: fixed; inset: 0; z-index: 9999;
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-  pointer-events: none;
-}
-#intro.hide {
-  animation: introFadeOut 1s cubic-bezier(.4,0,.2,1) forwards;
-}
-@keyframes introFadeOut {
-  0%   { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.15); }
-}
-#intro.hide { display: none !important; }
-  100% { opacity: 0; transform: scale(1.15); visibility: hidden; }
-}
-.intro-text {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(3rem, 10vw, 7rem);
-  font-weight: 800; letter-spacing: .2em;
-  background: var(--grad);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  opacity: 0;
-  animation: introTextIn .7s cubic-bezier(.16,1,.3,1) forwards;
-}
-@keyframes introTextIn {
-  0%   { opacity: 0; letter-spacing: .6em; filter: blur(8px); }
-  100% { opacity: 1; letter-spacing: .2em; filter: blur(0); }
-}
+/* 디바이더 */
+.full-divider { width: 100vw; margin-left: calc(-50vw + 50%); height: 1px; background: var(--border); }
 
-/* ── 디바이더 ── */
-.full-divider {
-  width: 100vw; margin-left: calc(-50vw + 50%);
-  height: 1px; background: var(--border);
-}
+/* 푸터 */
+footer { text-align: center; padding: 32px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
 
-/* ── 푸터 ── */
-footer {
-  text-align: center; padding: 32px;
-  color: var(--muted); font-size: .85rem;
-  border-top: 1px solid var(--border);
-}
-
-/* ── 반응형 ── */
+/* 반응형 */
 @media (max-width: 700px) {
   nav { padding: 0 20px; }
-  .nav-links a { padding: 5px 10px; font-size: .78rem; }
   section { padding: 90px 20px 50px; }
   .about-grid, .profile-grid, .personality-grid { grid-template-columns: 1fr; }
   .gb-inputs { grid-template-columns: 1fr; }
   .sec-title { font-size: 2.4rem; }
-  .game-frame { height: 340px; }
 }
 </style>
 </head>
 <body>
 
 <div id="intro"><span class="intro-text">MIS</span></div>
-
 <div class="orb orb1"></div>
 <div class="orb orb2"></div>
 
-<!-- 네비 -->
 <nav id="nav">
   <div class="nav-logo">LEE SEUNGHYUK</div>
   <div class="nav-links">
@@ -363,7 +229,6 @@ footer {
   </div>
 </nav>
 
-<!-- 01 About -->
 <section id="about">
   <div class="sec-label">01 About Me</div>
   <div class="about-grid">
@@ -371,137 +236,67 @@ footer {
       <div class="sec-title">ABOUT<br><span class="grad">ME</span></div>
       <p>국민대학교 경영정보학부 소속 <strong>이승혁</strong>입니다.</p>
       <p>비즈니스 가치와 IT 기술을 연결하는 경영정보학의 매력을 탐구하고 있으며, 현재는 나만의 웹사이트를 직접 구축하고 GitHub을 활용해 배포하는 실습을 진행하고 있습니다.</p>
-      <p style="margin-top:20px; font-size:.95rem; font-weight:700; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
-        아이디어를, 직접 만들어 보여드립니다.
-      </p>
+      <p style="margin-top:20px;font-size:.95rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">아이디어를, 직접 만들어 보여드립니다.</p>
     </div>
     <div class="about-visual">
-      <div class="about-card">
-        <div class="about-card-label">소속</div>
-        <div class="about-card-value">🎓 국민대학교 경영정보학부</div>
-      </div>
-      <div class="about-card">
-        <div class="about-card-label">학번</div>
-        <div class="about-card-value">20262085</div>
-      </div>
-      <div class="about-card">
-        <div class="about-card-label">현재</div>
-        <div class="about-card-value">🛠️ 웹 개발 & GitHub 실습 중</div>
-      </div>
+      <div class="about-card"><div class="about-card-label">소속</div><div class="about-card-value">🎓 국민대학교 경영정보학부</div></div>
+      <div class="about-card"><div class="about-card-label">학번</div><div class="about-card-value">20262085</div></div>
+      <div class="about-card"><div class="about-card-label">현재</div><div class="about-card-value">🛠️ 웹 개발 & GitHub 실습 중</div></div>
     </div>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 02 Profile -->
 <section id="profile">
   <div class="sec-label">02 Profile</div>
   <div class="sec-title">PRO<span class="grad">FILE</span></div>
   <div class="profile-grid">
-    <div class="profile-item">
-      <span class="profile-key">성명 / Name</span>
-      <span class="profile-val">이승혁</span>
-    </div>
-    <div class="profile-item">
-      <span class="profile-key">소속 / Dept.</span>
-      <span class="profile-val">국민대학교 경영정보학부</span>
-    </div>
-    <div class="profile-item">
-      <span class="profile-key">학번 / ID</span>
-      <span class="profile-val">20262085</span>
-    </div>
-    <div class="profile-item">
-      <span class="profile-key">MBTI</span>
-      <span class="profile-val">ISTP (만능 재주꾼)</span>
-    </div>
-    <div class="profile-item">
-      <span class="profile-key">Email</span>
-      <span class="profile-val">shl7326@naver.com</span>
-    </div>
-    <div class="profile-item">
-      <span class="profile-key">GitHub</span>
-      <span class="profile-val">
-        <a href="https://github.com/seunghyuk211" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">seunghyuk211</a>
-      </span>
-    </div>
+    <div class="profile-item"><span class="profile-key">성명 / Name</span><span class="profile-val">이승혁</span></div>
+    <div class="profile-item"><span class="profile-key">소속 / Dept.</span><span class="profile-val">국민대학교 경영정보학부</span></div>
+    <div class="profile-item"><span class="profile-key">학번 / ID</span><span class="profile-val">20262085</span></div>
+    <div class="profile-item"><span class="profile-key">MBTI</span><span class="profile-val">ISTP (만능 재주꾼)</span></div>
+    <div class="profile-item"><span class="profile-key">Email</span><span class="profile-val">shl7326@naver.com</span></div>
+    <div class="profile-item"><span class="profile-key">GitHub</span><span class="profile-val"><a href="https://github.com/seunghyuk211" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">seunghyuk211</a></span></div>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 03 Personality -->
 <section id="personality">
   <div class="sec-label">03 Personality — ISTP</div>
   <div class="sec-title">PERSON<span class="grad">ALITY</span></div>
   <div class="personality-grid">
-    <div class="pers-card">
-      <div class="pers-num">01</div>
-      <h3>Hands-on Problem Solving</h3>
-      <p>직접 만지고 분해하며 문제를 해결하는 것을 즐깁니다. 이론보다 실제로 코드를 짜고 결과를 확인하는 과정에서 가장 큰 성취감을 느낍니다.</p>
-    </div>
-    <div class="pers-card">
-      <div class="pers-num">02</div>
-      <h3>Efficient & Independent</h3>
-      <p>불필요한 과정을 줄이고 핵심만 파고드는 효율적인 사고방식을 가지고 있습니다. 혼자서도 묵묵히 목표를 향해 나아가는 독립적인 스타일입니다.</p>
-    </div>
+    <div class="pers-card"><div class="pers-num">01</div><h3>Hands-on Problem Solving</h3><p>직접 만지고 분해하며 문제를 해결하는 것을 즐깁니다. 이론보다 실제로 코드를 짜고 결과를 확인하는 과정에서 가장 큰 성취감을 느낍니다.</p></div>
+    <div class="pers-card"><div class="pers-num">02</div><h3>Efficient & Independent</h3><p>불필요한 과정을 줄이고 핵심만 파고드는 효율적인 사고방식을 가지고 있습니다. 혼자서도 묵묵히 목표를 향해 나아가는 독립적인 스타일입니다.</p></div>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 04 Learning -->
 <section id="learning">
   <div class="sec-label">04 What I'm Learning</div>
   <div class="sec-title">WHAT I'M<br><span class="grad">LEARNING</span></div>
   <div class="learning-list">
-    <div class="learn-item">
-      <div class="learn-num">01</div>
-      <div>
-        <h3>개인 웹페이지 구축 & 배포</h3>
-        <p>현재 GitHub Pages를 활용하여 나만의 소개와 포트폴리오를 담은 시각적 웹사이트 제작 작업을 진행하고 있습니다.</p>
-      </div>
-    </div>
-    <div class="learn-item">
-      <div class="learn-num">02</div>
-      <div>
-        <h3>HTML5 & CSS3 레이아웃</h3>
-        <p>웹 표준을 준수하며 모바일과 PC 화면에 모두 대응하는 반응형 페이지 및 다크 테마 스타일링 적용법을 학습하고 있습니다.</p>
-      </div>
-    </div>
-    <div class="learn-item">
-      <div class="learn-num">03</div>
-      <div>
-        <h3>Git & GitHub 형상 관리</h3>
-        <p>소스코드 버전 관리의 흐름을 이해하고 원격 저장소(Repository)에 프로젝트를 효율적으로 올리는 과정을 익히고 있습니다.</p>
-      </div>
-    </div>
+    <div class="learn-item"><div class="learn-num">01</div><div><h3>개인 웹페이지 구축 & 배포</h3><p>현재 GitHub Pages를 활용하여 나만의 소개와 포트폴리오를 담은 시각적 웹사이트 제작 작업을 진행하고 있습니다.</p></div></div>
+    <div class="learn-item"><div class="learn-num">02</div><div><h3>HTML5 & CSS3 레이아웃</h3><p>웹 표준을 준수하며 모바일과 PC 화면에 모두 대응하는 반응형 페이지 및 다크 테마 스타일링 적용법을 학습하고 있습니다.</p></div></div>
+    <div class="learn-item"><div class="learn-num">03</div><div><h3>Git & GitHub 형상 관리</h3><p>소스코드 버전 관리의 흐름을 이해하고 원격 저장소에 프로젝트를 효율적으로 올리는 과정을 익히고 있습니다.</p></div></div>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 05 Timeline -->
 <section id="timeline">
   <div class="sec-label">05 Timeline</div>
   <div class="sec-title">TIME<span class="grad">LINE</span></div>
   <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-year">2026</div>
-      <h3>국민대학교 경영정보학부 입학</h3>
-      <p>비즈니스 정보시스템 및 IT 융합 전공 학습 시작</p>
-    </div>
-    <div class="tl-item">
-      <div class="tl-year">NOW</div>
-      <h3>GitHub 기반 웹 호스팅 프로젝트 진행</h3>
-      <p>seunghyuk211.github.io 개인 포트폴리오 홈페이지 제작 및 배포 완료</p>
-    </div>
+    <div class="tl-item"><div class="tl-year">2026</div><h3>국민대학교 경영정보학부 입학</h3><p>비즈니스 정보시스템 및 IT 융합 전공 학습 시작</p></div>
+    <div class="tl-item"><div class="tl-year">NOW</div><h3>GitHub 기반 웹 호스팅 프로젝트 진행</h3><p>seunghyuk211.github.io 개인 포트폴리오 홈페이지 제작 및 배포 완료</p></div>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 06 Interests -->
 <section id="interests">
   <div class="sec-label">06 Interests</div>
   <div class="sec-title">INTER<span class="grad">ESTS</span></div>
@@ -519,35 +314,27 @@ footer {
 
 <div class="full-divider"></div>
 
-<!-- 07 Mini Game -->
 <section id="game">
   <div class="sec-label">07 Mini Game</div>
   <div class="sec-title">MINI<span class="grad"> GAME</span></div>
   <div class="game-wrap">
     <div class="game-header">
-      <div>
-        <h3>🐛 지렁이 게임 (Snake)</h3>
-        <div class="game-desc">먹이를 먹을수록 길어지고 빨라지는 클래식 스네이크 게임. 모바일 스와이프도 지원해요.</div>
-        <div class="game-controls">
-          <span class="ctrl-badge">이동 ← → ↑ ↓</span>
-          <span class="ctrl-badge">모바일 스와이프</span>
-        </div>
+      <h3>🐛 지렁이 게임 (Snake)</h3>
+      <div class="game-desc">먹이를 먹을수록 길어지고 빨라지는 클래식 스네이크 게임. 모바일 스와이프도 지원해요.</div>
+      <div class="game-controls">
+        <span class="ctrl-badge">이동 ← → ↑ ↓</span>
+        <span class="ctrl-badge">모바일 스와이프</span>
       </div>
     </div>
-    <a class="game-play-btn" href="https://claude.ai/artifact/UYbqU86K4tgbtrzV4k2jRY" target="_blank" rel="noopener">
-      ▶ Play Game — 새 탭에서 열기
-    </a>
+    <a class="game-play-btn" href="https://claude.ai/artifact/UYbqU86K4tgbtrzV4k2jRY" target="_blank" rel="noopener">▶ Play Game — 새 탭에서 열기</a>
   </div>
 </section>
 
 <div class="full-divider"></div>
 
-<!-- 08 Guestbook -->
 <section id="guestbook">
   <div class="sec-label">08 Guestbook</div>
   <div class="sec-title">GUEST<span class="grad">BOOK</span></div>
-
-  <!-- 작성 폼 -->
   <div class="gb-form">
     <h3>✍️ 방명록 남기기</h3>
     <div class="gb-inputs">
@@ -556,87 +343,67 @@ footer {
     </div>
     <button class="gb-submit" id="gb-submit" onclick="submitGuestbook()">남기기 →</button>
   </div>
-
-  <!-- 메시지 목록 -->
-  <div class="gb-list" id="gb-list">
-    <div class="gb-loading">불러오는 중...</div>
-  </div>
+  <div class="gb-list" id="gb-list"><div class="gb-loading">불러오는 중...</div></div>
 </section>
 
-<footer>
-  © 2026 이승혁 · 국민대학교 경영정보학부 · 20262085
-</footer>
+<footer>© 2026 이승혁 · 국민대학교 경영정보학부 · 20262085</footer>
 
 <script>
-const SUPABASE_URL = 'https://uuovjakxksylzvtkdbnm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_6ouKvzAUmJtEuMvfXbnfyA_QM4emI11';
+const SB_URL = 'https://uuovjakxksylzvtkdbnm.supabase.co';
+const SB_KEY = 'sb_publishable_6ouKvzAUmJtEuMvfXbnfyA_QM4emI11';
 
-// 날짜 포맷
+// 인트로
+window.addEventListener('load', () => {
+  const intro = document.getElementById('intro');
+  setTimeout(() => {
+    intro.style.transition = 'opacity .8s ease, transform .8s ease';
+    intro.style.opacity = '0';
+    intro.style.transform = 'scale(1.1)';
+    setTimeout(() => intro.remove(), 800);
+  }, 1500);
+});
+
 function formatDate(iso) {
   const d = new Date(iso);
-  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  return d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
 
-// 메시지 불러오기
-async function loadMessages() {
-  const list = document.getElementById('gb-list');
-  try {
-    const res = await fetch(${SUPABASE_URL}/rest/v1/guestbook?order=created_at.desc&limit=50, { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } });
-    const data = await res.json();
-    if (!data.length) {
-      list.innerHTML = '<div class="gb-empty">아직 방명록이 없어요. 첫 번째로 남겨주세요! 🙌</div>';
-      return;
-    }
-    list.innerHTML = data.map(m => `
-      <div class="gb-item">
-        <div class="gb-item-header">
-          <span class="gb-name">✦ ${escHtml(m.name)}</span>
-          <span class="gb-date">${formatDate(m.created_at)}</span>
-        </div>
-        <div class="gb-msg">${escHtml(m.message)}</div>
-      </div>
-    `).join('');
-  } catch(e) {
-    list.innerHTML = '<div class="gb-empty">불러오기 실패. 새로고침 해주세요.</div>';
-  }
-}
-
-// 메시지 저장
-async function submitGuestbook() {
-  const name = document.getElementById('gb-name').value.trim();
-  const message = document.getElementById('gb-msg-short').value.trim();
-  const btn = document.getElementById('gb-submit');
-
-  if (!name) return alert('이름을 입력해주세요!');
-  if (!message) return alert('메시지를 입력해주세요!');
-
-  btn.disabled = true; btn.textContent = '저장 중...';
-  try {
-    const res = await fetch(${SUPABASE_URL}/rest/v1/guestbook, { method: 'POST', headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ name, message }) });
-    if (res.ok) {
-      document.getElementById('gb-name').value = '';
-      document.getElementById('gb-msg-short').value = '';
-      await loadMessages();
-    } else {
-      alert('저장 실패. 다시 시도해주세요.');
-    }
-  } catch(e) {
-    alert('오류가 발생했어요.');
-  }
-  btn.disabled = false; btn.textContent = '남기기 →';
-}
-
-// XSS 방지
 function escHtml(str) {
   return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// 인트로 애니메이션
-const intro = document.getElementById('intro');
-setTimeout(() => {
-  intro.classList.add('hide');
-  setTimeout(() => intro.remove(), 900);
-}, 1400);
+async function loadMessages() {
+  const list = document.getElementById('gb-list');
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/guestbook?order=created_at.desc&limit=50', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    const data = await res.json();
+    if (!data.length) { list.innerHTML = '<div class="gb-empty">아직 방명록이 없어요. 첫 번째로 남겨주세요! 🙌</div>'; return; }
+    list.innerHTML = data.map(m =>
+      '<div class="gb-item"><div class="gb-item-header"><span class="gb-name">✦ ' + escHtml(m.name) + '</span><span class="gb-date">' + formatDate(m.created_at) + '</span></div><div class="gb-msg">' + escHtml(m.message) + '</div></div>'
+    ).join('');
+  } catch(e) { list.innerHTML = '<div class="gb-empty">불러오기 실패. 새로고침 해주세요.</div>'; }
+}
+
+async function submitGuestbook() {
+  const name = document.getElementById('gb-name').value.trim();
+  const message = document.getElementById('gb-msg-short').value.trim();
+  const btn = document.getElementById('gb-submit');
+  if (!name) return alert('이름을 입력해주세요!');
+  if (!message) return alert('메시지를 입력해주세요!');
+  btn.disabled = true; btn.textContent = '저장 중...';
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/guestbook', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ name: name, message: message })
+    });
+    if (res.ok) { document.getElementById('gb-name').value = ''; document.getElementById('gb-msg-short').value = ''; await loadMessages(); }
+    else { alert('저장 실패. 다시 시도해주세요.'); }
+  } catch(e) { alert('오류가 발생했어요.'); }
+  btn.disabled = false; btn.textContent = '남기기 →';
+}
 
 // 네비 active
 const sections = document.querySelectorAll('section[id]');
@@ -644,17 +411,10 @@ const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let cur = '';
   sections.forEach(s => { if (scrollY >= s.offsetTop - 80) cur = s.id; });
-  navLinks.forEach(a => {
-    const href = a.getAttribute('href').replace('#','');
-    a.classList.toggle('active', href === cur);
-  });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href').replace('#','') === cur); });
 }, { passive: true });
 
-// 초기 로드
 loadMessages();
 </script>
 </body>
 </html>
-
-
-
