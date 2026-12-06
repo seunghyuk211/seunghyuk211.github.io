@@ -522,7 +522,7 @@ footer {
       <input type="text" id="gb-name" placeholder="이름" maxlength="20">
       <input type="text" id="gb-msg-short" placeholder="메시지를 입력하세요 (200자 이내)" maxlength="200">
     </div>
-    <button class="gb-submit" id="gb-submit" onclick="postMessage()">남기기 →</button>
+    <button class="gb-submit" id="gb-submit" onclick="submitGuestbook()">남기기 →</button>
   </div>
 
   <!-- 메시지 목록 -->
@@ -569,7 +569,7 @@ async function loadMessages() {
 }
 
 // 메시지 저장
-async function postMessage() {
+async function submitGuestbook() {
   const name = document.getElementById('gb-name').value.trim();
   const message = document.getElementById('gb-msg-short').value.trim();
   const btn = document.getElementById('gb-submit');
